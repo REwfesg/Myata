@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаблонные тесты | Мятный тест-конструктор</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --mint-light: #f0f9f6;
+            --mint-medium: #d5f2e8;
+            --mint-dark: #a8e6cf;
+            --teal: #4db6ac;
+            --teal-dark: #26a69a;
+            --teal-darker: #00897b;
+            --gray-dark: #495057;
+            --shadow: 0 4px 12px rgba(0, 75, 70, 0.1);
+            --math: #FF6B6B;
+            --physics: #4ECDC4;
+            --history: #FFD166;
+            --social: #06D6A0;
+            --russian: #118AB2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--mint-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--teal-dark);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--mint-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-home {
+            color: var(--teal-dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--teal);
+            border-radius: 20px;
+        }
+        
+        .back-home:hover {
+            background-color: var(--mint-medium);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+        
+        h1 {
+            color: var(--teal-dark);
+            margin-bottom: 2rem;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .subject-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .subject-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .math-bg { background-color: var(--math); }
+        .physics-bg { background-color: var(--physics); }
+        .history-bg { background-color: var(--history); }
+        .social-bg { background-color: var(--social); }
+        .russian-bg { background-color: var(--russian); }
+        
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .template-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .template-header {
+            padding: 1.5rem;
+            color: white;
+        }
+        
+        .math-header { background-color: var(--math); }
+        .physics-header { background-color: var(--physics); }
+        .history-header { background-color: var(--history); }
+        .social-header { background-color: var(--social); }
+        .russian-header { background-color: var(--russian); }
+        
+        .template-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .template-content {
+            padding: 1.5rem;
+        }
+        
+        .start-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .math-btn { background-color: var(--math); }
+        .physics-btn { background-color: var(--physics); }
+        .history-btn { background-color: var(--history); }
+        .social-btn { background-color: var(--social); }
+        .russian-btn { background-color: var(--russian); }
+        
+        footer {
+            background-color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <span>Мятный Тест</span>
+        </a>
+        <a href="index.html" class="back-home">← На главную</a>
+    </header>
+
+    <div class="container">
+        <h1>Шаблонные тесты по предметам</h1>
+        
+        <div class="subjects-grid" id="subjectsGrid"></div>
+        
+        <div class="templates-grid" id="templatesGrid"></div>
+    </div>
+
+    <footer>
+        <p>© 2026 Мятный Тест</p>
+    </footer>
+
+    <script>
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function randomizeCorrectAnswers(questions) {
+            return questions.map(q => {
+                // Создаём массив индексов и перемешиваем
+                const indices = [0, 1, 2, 3];
+                const shuffledIndices = shuffleArray([...indices]);
+                
+                // Перемешиваем варианты ответов
+                const shuffledOptions = shuffleArray([...q.options]);
+                
+                // Находим, где теперь находится правильный ответ
+                const originalCorrectText = q.options[q.correct];
+                const newCorrectIndex = shuffledOptions.findIndex(opt => opt === originalCorrectText);
+                
+                return {
+                    text: q.text,
+                    options: shuffledOptions,
+                    correct: newCorrectIndex
+                };
+            });
+        }
+
+        const tests = [
+            {
+                id: 1,
+                subject: 'Математика',
+                title: 'Алгебра. Квадратные уравнения',
+                icon: 'fa-calculator',
+                color: 'math',
+                questions: [
+                    { text: 'x² - 5x + 6 = 0', options: ['2 и 3', '-2 и -3', '1 и 6', '5 и 1'], correct: 0 },
+                    { text: 'x² - 9 = 0', options: ['±3', '3', '9', '-9'], correct: 0 },
+                    { text: '2x² - 8 = 0', options: ['±2', '2', '±4', '4'], correct: 0 },
+                    { text: 'x² + 4x + 4 = 0', options: ['-2', '2', '-4', '4'], correct: 0 },
+                    { text: 'x² - 3x = 0', options: ['0 и 3', '3', '0', '1 и 3'], correct: 0 }
+                ]
+            },
+            {
+                id: 2,
+                subject: 'Математика',
+                title: 'Геометрия. Треугольники',
+                icon: 'fa-shapes',
+                color: 'math',
+                questions: [
+                    { text: 'Сумма углов треугольника равна...', options: ['180°', '90°', '360°', '270°'], correct: 0 },
+                    { text: 'Площадь треугольника равна...', options: ['½ ah', 'ah', 'a²', 'ab'], correct: 0 },
+                    { text: 'В прямоугольном треугольнике гипотенуза...', options: ['больше катета', 'меньше катета', 'равна катету', 'не знаю'], correct: 0 },
+                    { text: 'Теорема Пифагора: c² = ...', options: ['a² + b²', 'a² - b²', 'a + b', '2ab'], correct: 0 }
+                ]
+            },
+            {
+                id: 3,
+                subject: 'Физика',
+                title: 'Законы Ньютона',
+                icon: 'fa-atom',
+                color: 'physics',
+                questions: [
+                    { text: 'Первый закон Ньютона - закон...', options: ['инерции', 'тяготения', 'действия', 'сохранения'], correct: 0 },
+                    { text: 'Ускорение свободного падения равно...', options: ['9.8 м/с²', '10 м/с²', '6.67 м/с²', '3.14 м/с²'], correct: 0 },
+                    { text: 'Сила измеряется в...', options: ['Ньютонах', 'Джоулях', 'Ваттах', 'Паскалях'], correct: 0 },
+                    { text: 'Второй закон Ньютона: F = ...', options: ['ma', 'm/a', 'a/m', 'mv'], correct: 0 }
+                ]
+            },
+            {
+                id: 4,
+                subject: 'Физика',
+                title: 'Электричество',
+                icon: 'fa-bolt',
+                color: 'physics',
+                questions: [
+                    { text: 'Закон Ома: I = ...', options: ['U/R', 'UR', 'R/U', 'U+R'], correct: 0 },
+                    { text: 'Напряжение измеряется в...', options: ['Вольтах', 'Амперах', 'Омах', 'Ваттах'], correct: 0 },
+                    { text: 'Сила тока измеряется в...', options: ['Амперах', 'Вольтах', 'Омах', 'Ваттах'], correct: 0 },
+                    { text: 'Сопротивление измеряется в...', options: ['Омах', 'Амперах', 'Вольтах', 'Ваттах'], correct: 0 }
+                ]
+            },
+            {
+                id: 5,
+                subject: 'История',
+                title: 'Древняя Русь',
+                icon: 'fa-landmark',
+                color: 'history',
+                questions: [
+                    { text: 'Крещение Руси произошло в...', options: ['988', '862', '1240', '1380'], correct: 0 },
+                    { text: 'Первый князь Руси?', options: ['Рюрик', 'Олег', 'Игорь', 'Святослав'], correct: 0 },
+                    { text: 'Невская битва была в...', options: ['1240', '1237', '1223', '1242'], correct: 0 },
+                    { text: 'Куликовская битва - ...', options: ['1380', '1480', '1240', '1223'], correct: 0 }
+                ]
+            },
+            {
+                id: 6,
+                subject: 'История',
+                title: 'Великая Отечественная война',
+                icon: 'fa-medal',
+                color: 'history',
+                questions: [
+                    { text: 'Начало ВОВ?', options: ['22 июня 1941', '1 сентября 1939', '9 мая 1945', '7 ноября 1941'], correct: 0 },
+                    { text: 'Окончание ВОВ?', options: ['9 мая 1945', '22 июня 1941', '2 сентября 1945', '8 мая 1945'], correct: 0 },
+                    { text: 'Битва за Москву была в...', options: ['1941', '1942', '1943', '1944'], correct: 0 },
+                    { text: 'Сталинградская битва была в...', options: ['1942-1943', '1941-1942', '1943-1944', '1944-1945'], correct: 0 }
+                ]
+            },
+            {
+                id: 7,
+                subject: 'Обществознание',
+                title: 'Право',
+                icon: 'fa-gavel',
+                color: 'social',
+                questions: [
+                    { text: 'Уголовная ответственность с...', options: ['16 лет', '14 лет', '18 лет', '21 год'], correct: 0 },
+                    { text: 'Конституция РФ была принята в...', options: ['1993', '1991', '2000', '1985'], correct: 0 },
+                    { text: 'Высшая ценность по Конституции?', options: ['человек', 'государство', 'закон', 'территория'], correct: 0 },
+                    { text: 'Президент избирается на...', options: ['6 лет', '4 года', '5 лет', '7 лет'], correct: 0 }
+                ]
+            },
+            {
+                id: 8,
+                subject: 'Русский язык',
+                title: 'Орфография',
+                icon: 'fa-language',
+                color: 'russian',
+                questions: [
+                    { text: 'Буква И после Ц пишется в слове...', options: ['цирк', 'цыган', 'цыпленок', 'цыц'], correct: 0 },
+                    { text: 'Приставка ПРЕ- пишется в слове...', options: ['преградить', 'приехать', 'прибежать', 'приплыть'], correct: 0 },
+                    { text: 'Две НН пишется в слове...', options: ['стеклянный', 'серебряный', 'ветреный', 'юный'], correct: 0 },
+                    { text: 'Ь пишется в слове...', options: ['ночь', 'ключ', 'мяч', 'врач'], correct: 0 }
+                ]
+            },
+            {
+                id: 9,
+                subject: 'Русский язык',
+                title: 'Падежи',
+                icon: 'fa-book',
+                color: 'russian',
+                questions: [
+                    { text: 'Сколько падежей в русском языке?', options: ['6', '5', '7', '8'], correct: 0 },
+                    { text: 'Именительный падеж отвечает на вопросы...', options: ['кто? что?', 'кого? чего?', 'кому? чему?', 'кем? чем?'], correct: 0 },
+                    { text: 'Родительный падеж отвечает на вопросы...', options: ['кого? чего?', 'кто? что?', 'кому? чему?', 'кем? чем?'], correct: 0 },
+                    { text: 'Винительный падеж отвечает на вопросы...', options: ['кого? что?', 'кто? что?', 'кому? чему?', 'кем? чем?'], correct: 0 }
+                ]
+            }
+        ];
+
+        function renderSubjects() {
+            const subjects = [...new Set(tests.map(t => t.subject))];
+            const grid = document.getElementById('subjectsGrid');
+            
+            grid.innerHTML = subjects.map(subject => {
+                const count = tests.filter(t => t.subject === subject).length;
+                const test = tests.find(t => t.subject === subject);
+                return `
+                    <div class="subject-card" onclick="filterBySubject('${subject}')">
+                        <div class="subject-icon ${test.color}-bg">
+                            <i class="fas ${test.icon}"></i>
+                        </div>
+                        <div>
+                            <h3>${subject}</h3>
+                            <p>${count} тестов</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            renderTests(tests);
+        }
+
+        function filterBySubject(subject) {
+            const filtered = tests.filter(t => t.subject === subject);
+            renderTests(filtered);
+        }
+
+        function renderTests(testsToShow) {
+            const grid = document.getElementById('templatesGrid');
+            
+            grid.innerHTML = testsToShow.map(test => {
+                // Рандомизируем правильные ответы для каждого теста
+                const randomizedTest = {
+                    ...test,
+                    questions: randomizeCorrectAnswers(test.questions)
+                };
+                
+                return `
+                    <div class="template-card">
+                        <div class="template-header ${test.color}-header">
+                            <h3>${test.title}</h3>
+                            <p>${test.questions.length} вопросов</p>
+                        </div>
+                        <div class="template-content">
+                            <button class="start-btn ${test.color}-btn" onclick="startTest(${test.id})">
+                                Начать тест
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Сохраняем рандомизированные тесты
+            testsToShow.forEach(test => {
+                const randomized = {
+                    ...test,
+                    questions: randomizeCorrectAnswers(test.questions)
+                };
+                localStorage.setItem(`test_${test.id}`, JSON.stringify(randomized));
+            });
+        }
+
+        function startTest(testId) {
+            // Загружаем рандомизированную версию теста
+            const testData = localStorage.getItem(`test_${testId}`);
+            if (testData) {
+                localStorage.setItem('currentTest', testData);
+                window.location.href = 'test-passing.html';
+            }
+        }
+
+        renderSubjects();
+    </script>
+</body>
+</html>

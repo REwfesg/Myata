@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мятный тест-конструктор</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --mint-light: #f0f9f6;
+            --mint-medium: #d5f2e8;
+            --mint-dark: #a8e6cf;
+            --teal: #4db6ac;
+            --teal-dark: #26a69a;
+            --gray-dark: #495057;
+            --shadow: 0 4px 12px rgba(0, 75, 70, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--mint-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--teal-dark);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--mint-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--teal-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .test-types {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .test-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            width: 350px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .test-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .test-icon {
+            background-color: var(--mint-medium);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--teal-dark);
+        }
+        
+        .test-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--teal-dark);
+        }
+        
+        .test-card p {
+            color: var(--gray-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .start-btn {
+            background-color: var(--mint-dark);
+            color: var(--teal-dark);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .start-btn:hover {
+            background-color: var(--teal);
+            color: white;
+        }
+        
+        footer {
+            background-color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <span>Мятный Тест</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Конструктор тестов</h1>
+            <p>Проходите готовые тесты или создавайте свои</p>
+        </section>
+        
+        <section class="test-types">
+            <div class="test-card">
+                <div class="test-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h3>Шаблонные тесты</h3>
+                <p>Готовые тесты по школьным предметам с реальными вопросами</p>
+                <a href="template-tests.html" class="start-btn">Выбрать тест</a>
+            </div>
+            
+            <div class="test-card">
+                <div class="test-icon">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <h3>Создать тест</h3>
+                <p>Создайте свой тест с нуля, добавьте вопросы и ответы</p>
+                <a href="custom-tests.html" class="start-btn">Создать</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Мятный Тест</p>
+    </footer>
+</body>
+</html>

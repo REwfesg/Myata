@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание теста | Мятный тест-конструктор</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --mint-light: #f0f9f6;
+            --mint-medium: #d5f2e8;
+            --mint-dark: #a8e6cf;
+            --teal: #4db6ac;
+            --teal-dark: #26a69a;
+            --teal-darker: #00897b;
+            --shadow: 0 4px 12px rgba(0, 75, 70, 0.1);
+            --success: #2ecc71;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--mint-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--teal-dark);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--mint-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-home {
+            color: var(--teal-dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--teal);
+            border-radius: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+        
+        h1 {
+            color: var(--teal-dark);
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            color: var(--teal-darker);
+            margin: 2rem 0 1rem;
+        }
+        
+        .create-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--teal-darker);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--mint-medium);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .question-card {
+            background-color: var(--mint-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .remove-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .options {
+            margin: 1rem 0;
+        }
+        
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+        
+        .option-input {
+            flex-grow: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--mint-medium);
+            border-radius: 5px;
+        }
+        
+        .add-btn {
+            background-color: var(--teal);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 1rem 0;
+        }
+        
+        .save-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .test-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .test-card h3 {
+            color: var(--teal-darker);
+            margin-bottom: 0.5rem;
+        }
+        
+        .test-meta {
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .test-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .test-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .play-btn {
+            background-color: var(--success);
+        }
+        
+        .delete-btn {
+            background-color: var(--danger);
+        }
+        
+        footer {
+            background-color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <span>Мятный Тест</span>
+        </a>
+        <a href="index.html" class="back-home">← На главную</a>
+    </header>
+
+    <div class="container">
+        <h1>Создание своего теста</h1>
+        
+        <div class="create-card">
+            <div class="form-group">
+                <label>Название теста</label>
+                <input type="text" id="testTitle" class="form-input" placeholder="Например: Мой тест по географии">
+            </div>
+            
+            <div id="questionsContainer"></div>
+            
+            <button class="add-btn" onclick="addQuestion()">+ Добавить вопрос</button>
+            <button class="save-btn" onclick="saveTest()">Сохранить тест</button>
+        </div>
+        
+        <h2>Мои тесты</h2>
+        <div class="tests-grid" id="savedTests"></div>
+    </div>
+
+    <footer>
+        <p>© 2026 Мятный Тест</p>
+    </footer>
+
+    <script>
+        let questions = [];
+
+        function addQuestion() {
+            questions.push({
+                text: '',
+                options: ['', '', '', ''],
+                correct: 0
+            });
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = questions.map((q, qIdx) => `
+                <div class="question-card">
+                    <div class="question-header">
+                        <h3>Вопрос ${qIdx + 1}</h3>
+                        <button class="remove-btn" onclick="removeQuestion(${qIdx})">✕ Удалить</button>
+                    </div>
+                    
+                    <input type="text" class="form-input" placeholder="Текст вопроса" 
+                           value="${q.text}" onchange="updateQuestion(${qIdx}, 'text', this.value)">
+                    
+                    <div class="options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option-row">
+                                <input type="radio" name="q${qIdx}" ${q.correct === oIdx ? 'checked' : ''} 
+                                       onclick="setCorrect(${qIdx}, ${oIdx})">
+                                <input type="text" class="option-input" placeholder="Вариант ${oIdx + 1}" 
+                                       value="${opt}" onchange="updateOption(${qIdx}, ${oIdx}, this.value)">
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeQuestion(index) {
+            questions.splice(index, 1);
+            renderQuestions();
+        }
+
+        function updateQuestion(qIdx, field, value) {
+            questions[qIdx][field] = value;
+        }
+
+        function updateOption(qIdx, oIdx, value) {
+            questions[qIdx].options[oIdx] = value;
+        }
+
+        function setCorrect(qIdx, oIdx) {
+            questions[qIdx].correct = oIdx;
+        }
+
+        function saveTest() {
+            const title = document.getElementById('testTitle').value;
+            if (!title) {
+                alert('Введите название теста');
+                return;
+            }
+            
+            if (questions.length === 0) {
+                alert('Добавьте хотя бы один вопрос');
+                return;
+            }
+            
+            // Проверяем, все ли поля заполнены
+            for (let q of questions) {
+                if (!q.text) {
+                    alert('Заполните текст всех вопросов');
+                    return;
+                }
+                for (let opt of q.options) {
+                    if (!opt) {
+                        alert('Заполните все варианты ответов');
+                        return;
+                    }
+                }
+            }
+            
+            const newTest = {
+                id: Date.now(),
+                title: title,
+                questions: questions,
+                date: new Date().toLocaleDateString()
+            };
+            
+            const saved = JSON.parse(localStorage.getItem('customTests') || '[]');
+            saved.push(newTest);
+            localStorage.setItem('customTests', JSON.stringify(saved));
+            
+            alert('Тест сохранён!');
+            document.getElementById('testTitle').value = '';
+            questions = [];
+            renderQuestions();
+            loadSavedTests();
+        }
+
+        function loadSavedTests() {
+            const saved = JSON.parse(localStorage.getItem('customTests') || '[]');
+            const container = document.getElementById('savedTests');
+            
+            if (saved.length === 0) {
+                container.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">У вас пока нет сохранённых тестов</p>';
+                return;
+            }
+            
+            container.innerHTML = saved.map(test => `
+                <div class="test-card">
+                    <h3>${test.title}</h3>
+                    <div class="test-meta">
+                        <div>Вопросов: ${test.questions.length}</div>
+                        <div>Создан: ${test.date}</div>
+                    </div>
+                    <div class="test-actions">
+                        <button class="test-btn play-btn" onclick="startCustomTest(${test.id})">
+                            ▶ Пройти
+                        </button>
+                        <button class="test-btn delete-btn" onclick="deleteTest(${test.id})">
+                            ✕ Удалить
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startCustomTest(testId) {
+            const tests = JSON.parse(localStorage.getItem('customTests') || '[]');
+            const test = tests.find(t => t.id === testId);
+            
+            if (test) {
+                localStorage.setItem('currentTest', JSON.stringify({
+                    ...test,
+                    userAnswers: [],
+                    currentQuestion: 0
+                }));
+                window.location.href = 'test-passing.html';
+            }
+        }
+
+        function deleteTest(testId) {
+            if (confirm('Удалить этот тест?')) {
+                const tests = JSON.parse(localStorage.getItem('customTests') || '[]');
+                const filtered = tests.filter(t => t.id !== testId);
+                localStorage.setItem('customTests', JSON.stringify(filtered));
+                loadSavedTests();
+            }
+        }
+
+        addQuestion(); // Добавляем первый вопрос по умолчанию
+        loadSavedTests();
+    </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прохождение теста | Мятный тест-конструктор</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --mint-light: #f0f9f6;
+            --mint-medium: #d5f2e8;
+            --mint-dark: #a8e6cf;
+            --teal: #4db6ac;
+            --teal-dark: #26a69a;
+            --teal-darker: #00897b;
+            --shadow: 0 4px 12px rgba(0, 75, 70, 0.1);
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--mint-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--teal-dark);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--mint-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-btn {
+            color: var(--teal-dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--teal);
+            border-radius: 20px;
+        }
+        
+        .back-btn:hover {
+            background-color: var(--mint-medium);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+        
+        .test-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .progress {
+            margin: 1rem 0;
+            height: 10px;
+            background-color: var(--mint-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--teal);
+            transition: width 0.3s;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            color: var(--teal-darker);
+            margin: 2rem 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .option {
+            background-color: var(--mint-light);
+            border: 2px solid var(--mint-medium);
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            border-color: var(--teal);
+            background-color: white;
+        }
+        
+        .option.selected {
+            border-color: var(--teal);
+            background-color: rgba(77, 182, 172, 0.1);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+        
+        .nav-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .next {
+            background-color: var(--teal);
+            color: white;
+        }
+        
+        .prev {
+            background-color: white;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+        }
+        
+        .result {
+            text-align: center;
+        }
+        
+        .score {
+            font-size: 4rem;
+            color: var(--teal);
+            font-weight: 700;
+            margin: 2rem 0;
+        }
+        
+        .restart-btn {
+            background-color: var(--teal);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+        }
+        
+        .home-link {
+            display: inline-block;
+            background-color: var(--teal);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            margin-top: 2rem;
+        }
+        
+        footer {
+            background-color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <span>Мятный Тест</span>
+        </a>
+        <a href="javascript:history.back()" class="back-btn">← Назад</a>
+    </header>
+
+    <div class="container" id="testContainer"></div>
+
+    <footer>
+        <p>© 2026 Мятный Тест</p>
+    </footer>
+
+    <script>
+        let currentTest = null;
+        let currentIndex = 0;
+        let answers = [];
+
+        function loadTest() {
+            const saved = localStorage.getItem('currentTest');
+            if (!saved) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            currentTest = JSON.parse(saved);
+            answers = currentTest.userAnswers || new Array(currentTest.questions.length).fill(null);
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (!currentTest || !currentTest.questions || currentTest.questions.length === 0) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const q = currentTest.questions[currentIndex];
+            const progress = ((currentIndex + 1) / currentTest.questions.length) * 100;
+            
+            document.getElementById('testContainer').innerHTML = `
+                <div class="test-card">
+                    <h2>${currentTest.title}</h2>
+                    <p>Вопрос ${currentIndex + 1} из ${currentTest.questions.length}</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: ${progress}%"></div>
+                    </div>
+                    
+                    <div class="question">${q.text}</div>
+                    
+                    <div class="options">
+                        ${q.options.map((opt, idx) => `
+                            <div class="option ${answers[currentIndex] === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <button class="nav-btn prev" onclick="prevQuestion()" ${currentIndex === 0 ? 'disabled' : ''}>← Назад</button>
+                        ${currentIndex === currentTest.questions.length - 1 
+                            ? '<button class="nav-btn next" onclick="finishTest()">Завершить</button>'
+                            : '<button class="nav-btn next" onclick="nextQuestion()">Далее →</button>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectOption(index) {
+            answers[currentIndex] = index;
+            currentTest.userAnswers = answers;
+            localStorage.setItem('currentTest', JSON.stringify(currentTest));
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentTest.questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function finishTest() {
+            let correct = 0;
+            currentTest.questions.forEach((q, i) => {
+                if (answers[i] === q.correct) correct++;
+            });
+            
+            const percentage = Math.round((correct / currentTest.questions.length) * 100);
+            
+            document.getElementById('testContainer').innerHTML = `
+                <div class="test-card result">
+                    <h2>Тест завершён!</h2>
+                    <div class="score">${correct} / ${currentTest.questions.length}</div>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">Правильных ответов: ${percentage}%</p>
+                    
+                    <button class="restart-btn" onclick="restartTest()">Пройти заново</button>
+                    <a href="index.html" class="home-link" style="margin-left: 1rem;">На главную</a>
+                </div>
+            `;
+            
+            localStorage.removeItem('currentTest');
+        }
+
+        function restartTest() {
+            // Возвращаемся на предыдущую страницу (список тестов)
+            window.history.back();
+        }
+
+        loadTest();
+    </script>
+</body>
+</html>
